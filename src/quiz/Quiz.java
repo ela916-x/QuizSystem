@@ -19,6 +19,9 @@ import java.util.Scanner;
  * - Detayli sonuc raporu uretir
  */
 public class Quiz implements Gradable {
+	
+	private static final int MAX_QUESTIONS = 5;
+
 
     /**
      * AnswerRecord sinifi, her bir soru icin
@@ -73,11 +76,10 @@ public class Quiz implements Gradable {
         Collections.shuffle(questions);
 
         Scanner scanner = new Scanner(System.in);
-        int maxQuestions = Math.min(5, questions.size());
-
+        int maxQuestions = Math.min(MAX_QUESTIONS, questions.size());
         for (int i = 0; i < maxQuestions; i++) {
-            Question q = questions.get(i);
-            System.out.println(q.getQuestionText());
+            Question question = questions.get(i);
+            System.out.println(question.getQuestionText());
 
             String answer;
 
@@ -85,29 +87,30 @@ public class Quiz implements Gradable {
                 answer = scanner.nextLine().trim().toLowerCase();
 
                 // Coktan secmeli soru kontrolu
-                if (q instanceof MultipleChoiceQuestion) {
+                if (question instanceof MultipleChoiceQuestion) {
                     if (answer.equals("a") || answer.equals("b")
                             || answer.equals("c") || answer.equals("d")) {
                         break;
                     }
                 }
                 // True / False soru kontrolu
-                else if (q instanceof TrueFalseQuestion) {
+                else if (question instanceof TrueFalseQuestion) {
                     if (answer.equals("true") || answer.equals("false")) {
                         break;
                     }
                 }
 
-                System.out.println("Yanlis girdiniz, lutfen tekrar deneyiniz:");
+                System.out.println("Gecersiz giris, lutfen uygun bir cevap giriniz:");
+
             }
 
-            boolean correct = q.checkAnswer(answer);
+            boolean correct = question.checkAnswer(answer);
 
             if (correct) {
-                totalScore += q.getPoints();
+                totalScore += question.getPoints();
             }
 
-            records.add(new AnswerRecord(q, answer, correct));
+            records.add(new AnswerRecord(question, answer, correct));
         }
     }
 
@@ -131,6 +134,7 @@ public class Quiz implements Gradable {
      */
     public void showDetailedResults() {
         System.out.println("\n--- Quiz Sonucu ---");
+        System.out.println("Cevap Detaylari:");
 
         int i = 1;
         for (AnswerRecord r : records) {
