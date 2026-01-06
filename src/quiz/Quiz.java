@@ -19,9 +19,8 @@ import java.util.Scanner;
  * - Detayli sonuc raporu uretir
  */
 public class Quiz implements Gradable {
-	
-	private static final int MAX_QUESTIONS = 5;
 
+    private static final int MAX_QUESTIONS = 5;
 
     /**
      * AnswerRecord sinifi, her bir soru icin
@@ -33,13 +32,6 @@ public class Quiz implements Gradable {
         String userAnswer;
         boolean isCorrect;
 
-        /**
-         * AnswerRecord icin kurucu metot.
-         *
-         * @param question ilgili soru
-         * @param userAnswer kullanicinin verdigi cevap
-         * @param isCorrect cevabin dogru olup olmadigi
-         */
         AnswerRecord(Question question, String userAnswer, boolean isCorrect) {
             this.question = question;
             this.userAnswer = userAnswer;
@@ -56,52 +48,37 @@ public class Quiz implements Gradable {
     /** Quiz sonunda hesaplanan toplam puan */
     private int totalScore = 0;
 
-    /**
-     * Quiz'e yeni bir soru ekler.
-     *
-     * @param q eklenecek soru
-     */
+    /** Quiz'e yeni bir soru ekler */
     public void addQuestion(Question q) {
         questions.add(q);
     }
 
-    /**
-     * Quiz'i baslatir.
-     * Sorular karistirilir ve belirlenen sayida
-     * soru kullaniciya sirayla sorulur.
-     * Kullanici girdileri kontrol edilir,
-     * puanlama yapilir ve sonuc kayit altina alinir.
-     */
+    /** Quiz'i baslatir */
     public void startQuiz() {
         Collections.shuffle(questions);
 
         Scanner scanner = new Scanner(System.in);
         int maxQuestions = Math.min(MAX_QUESTIONS, questions.size());
+
         for (int i = 0; i < maxQuestions; i++) {
             Question question = questions.get(i);
             System.out.println(question.getQuestionText());
 
             String answer;
-
             while (true) {
                 answer = scanner.nextLine().trim().toLowerCase();
 
-                // Coktan secmeli soru kontrolu
                 if (question instanceof MultipleChoiceQuestion) {
                     if (answer.equals("a") || answer.equals("b")
                             || answer.equals("c") || answer.equals("d")) {
                         break;
                     }
-                }
-                // True / False soru kontrolu
-                else if (question instanceof TrueFalseQuestion) {
+                } else if (question instanceof TrueFalseQuestion) {
                     if (answer.equals("true") || answer.equals("false")) {
                         break;
                     }
                 }
-
                 System.out.println("Gecersiz giris, lutfen uygun bir cevap giriniz:");
-
             }
 
             boolean correct = question.checkAnswer(answer);
@@ -114,40 +91,43 @@ public class Quiz implements Gradable {
         }
     }
 
-    /**
-     * Quiz sonunda elde edilen toplam puani dondurur.
-     *
-     * @return toplam puan
-     */
+    /** Toplam puani dondurur */
     @Override
     public int getScore() {
         return totalScore;
     }
 
     /**
-     * Quiz sonunda kullaniciya
-     * soru bazli detayli sonuc raporu gosterir.
-     * Her soru icin:
-     * - Kullanici cevabi
-     * - Dogru / yanlis durumu
-     * - Gerekirse dogru cevap yazdirilir
+     * Quiz sonunda:
+     * - Dogru yapilan sorular
+     * - Yanlis yapilan sorular
+     * ayri ayri gosterilir
      */
     public void showDetailedResults() {
-        System.out.println("\n--- Quiz Sonucu ---");
-        System.out.println("Cevap Detaylari:");
+        System.out.println("\n--- Quiz Ozeti ---");
 
-        int i = 1;
+        System.out.println("\nDogru yapilan sorular:");
+        int correctCount = 0;
         for (AnswerRecord r : records) {
-            System.out.println(i + ") " + r.question.getQuestionText().split("\n")[0]);
-            System.out.println("Cevabin: " + r.userAnswer +
-                    (r.isCorrect ? " ✅" : " ❌"));
-
-            if (!r.isCorrect) {
-                System.out.println("Dogru cevap: " +
-                        r.question.getCorrectAnswer());
+            if (r.isCorrect) {
+                System.out.println("- " + r.question.getQuestionText().split("\n")[0]);
+                correctCount++;
             }
-            System.out.println();
-            i++;
+        }
+        if (correctCount == 0) {
+            System.out.println("Yok");
+        }
+
+        System.out.println("\nYanlis yapilan sorular:");
+        int wrongCount = 0;
+        for (AnswerRecord r : records) {
+            if (!r.isCorrect) {
+                System.out.println("- " + r.question.getQuestionText().split("\n")[0]);
+                wrongCount++;
+            }
+        }
+        if (wrongCount == 0) {
+            System.out.println("Yok");
         }
     }
 }

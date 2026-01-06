@@ -52,7 +52,7 @@ public class Main {
 
         // 1
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java hangi dil turundedir?",
+                "Java hangi dil turundedir?",
                 20,
                 new String[]{"Derlenen dil", "Yorumlanan dil", "Yetik dili", "Ysaret dili"},
                 "b"
@@ -120,7 +120,7 @@ public class Main {
 
         // 10
         quiz.addQuestion(new TrueFalseQuestion(
-                "java garbage collection mekanizmasi kullanir (true/false)",
+                "Java garbage collection mekanizmasi kullanir (true/false)",
                 20,
                 true
         ));
@@ -185,7 +185,7 @@ public class Main {
 
         // 18
         quiz.addQuestion(new TrueFalseQuestion(
-                "java sadece web uygulamalari icin kullanilir (true/false)",
+                "Java sadece web uygulamalari icin kullanilir (true/false)",
                 20,
                 false
         ));
