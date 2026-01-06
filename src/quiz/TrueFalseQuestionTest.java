@@ -10,7 +10,10 @@ public class TrueFalseQuestionTest {
         TrueFalseQuestion q =
                 new TrueFalseQuestion("test", 10, true);
 
-        assertTrue(q.checkAnswer("true"));
+        boolean result = q.checkAnswer("true");
+        System.out.println("trueAnswerIsCorrect sonucu: " + result);
+
+        assertTrue(result);
     }
 
     @Test
@@ -18,7 +21,10 @@ public class TrueFalseQuestionTest {
         TrueFalseQuestion q =
                 new TrueFalseQuestion("test", 10, true);
 
-        assertFalse(q.checkAnswer("false"));
+        boolean result = q.checkAnswer("false");
+        System.out.println("falseAnswerIsIncorrect sonucu: " + result);
+
+        assertFalse(result);
     }
 
     @Test
@@ -26,7 +32,9 @@ public class TrueFalseQuestionTest {
         TrueFalseQuestion q =
                 new TrueFalseQuestion("test", 10, true);
 
-        assertEquals("true", q.getCorrectAnswer());
+        String correct = q.getCorrectAnswer();
+        System.out.println("getCorrectAnswer sonucu: " + correct);
+
+        assertEquals("true", correct);
     }
 }
-
