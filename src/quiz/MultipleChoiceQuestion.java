@@ -1,28 +1,56 @@
 package quiz;
 
+/**
+ * MultipleChoiceQuestion sinifi, coktan secmeli
+ * soru tipini temsil eder.
+ *
+ * Bu sinif;
+ * - Soruya ait secenekleri tutar
+ * - Dogru cevabi saklar
+ * - Kullanicinin verdigi cevabi kontrol eder
+ * - Soruyu secenekleriyle birlikte formatli sekilde gosterir
+ *
+ * Question sinifindan kalitim alir ve
+ * polimorfizm sayesinde quiz icinde
+ * diger soru tipleriyle ayni sekilde kullanilir.
+ */
 public class MultipleChoiceQuestion extends Question {
 
     private String[] options;
     private String correctAnswer;
 
+    /**
+     * MultipleChoiceQuestion icin kurucu metot.
+     *
+     * @param questionText soru metni
+     * @param points soruya ait puan
+     * @param options coktan secmeli soru secenekleri
+     * @param correctAnswer dogru cevabi temsil eden harf
+     */
     public MultipleChoiceQuestion(String questionText, int points,
                                   String[] options, String correctAnswer) {
         super(questionText, points);
         this.options = options;
         this.correctAnswer = correctAnswer;
     }
-/*Özetle Bu Sınıf Ne Yapıyor?
 
-✔ Çoktan seçmeli soru temsil eder
-✔ Şıkları tutar
-✔ Cevabı kontrol eder
-✔ Soruyu düzgün formatta ekrana yazdırır
-✔ Polimorfizm ve kalıtımı doğru kullanır*/
+    /**
+     * Kullanicinin verdigi cevabin dogru olup olmadigini kontrol eder.
+     *
+     * @param answer kullanicinin girdigi cevap
+     * @return cevap dogruysa true, degilse false
+     */
     @Override
     public boolean checkAnswer(String answer) {
         return correctAnswer.equalsIgnoreCase(answer);
     }
 
+    /**
+     * Soru metnini ve secenekleri
+     * bicimlendirilmis sekilde dondurur.
+     *
+     * @return soru metni ve secenekler
+     */
     @Override
     public String getQuestionText() {
         StringBuilder sb = new StringBuilder();
@@ -30,14 +58,13 @@ public class MultipleChoiceQuestion extends Question {
         // Soru
         sb.append(questionText).append("\n");
 
-        // Şıkları TEK SATIRDA yazdır
+        // Secenekler
         char optionChar = 'a';
         for (int i = 0; i < options.length; i++) {
             sb.append(optionChar)
               .append(") ")
               .append(options[i]);
 
-            // Son şıktan sonra | koyma
             if (i < options.length - 1) {
                 sb.append("   ");
             }
@@ -46,9 +73,14 @@ public class MultipleChoiceQuestion extends Question {
 
         return sb.toString();
     }
+
+    /**
+     * Sorunun dogru cevabini dondurur.
+     *
+     * @return dogru cevap
+     */
     @Override
     public String getCorrectAnswer() {
         return correctAnswer;
     }
-
 }
