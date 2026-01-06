@@ -133,5 +133,15 @@ public class Quiz implements Gradable {
         if (wrongCount == 0) {
             System.out.println("Yok");
         }
+        
     }
+    /**
+     * Quiz icindeki toplam soru sayisini dondurur.
+     *
+     * @return soru sayisi
+     */
+    public int getQuestionCount() {
+        return questions.size();
+    }
+
 }
