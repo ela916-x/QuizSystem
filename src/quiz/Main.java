@@ -54,65 +54,65 @@ public class Main {
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java hangi dil turundedir?",
                 20,
-                new String[]{"derlenen dil", "yorumlanan dil", "betik dili", "isaret dili"},
+                new String[]{"Derlenen dil", "Yorumlanan dil", "Yetik dili", "Ysaret dili"},
                 "b"
         ));
 
         // 2
         quiz.addQuestion(new TrueFalseQuestion(
-                "java nesne tabanli bir dildir (true/false)",
+                "Java nesne tabanli bir dildir. (true/false)",
                 20,
                 true
         ));
 
         // 3
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java hangi firma tarafindan gelistirilmistir?",
+                "Java hangi firma tarafindan gelistirilmistir?",
                 20,
-                new String[]{"microsoft", "google", "sun microsystems", "apple"},
+                new String[]{"Microsoft", "Google", "Sun microsystems", "Apple"},
                 "c"
         ));
 
         // 4
         quiz.addQuestion(new TrueFalseQuestion(
-                "java platform bagimsizdir (true/false)",
+                "Java platform bagimsizdir. (true/false)",
                 20,
                 true
         ));
 
         // 5
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da kalitim hangi anahtar kelime ile saglanir?",
+                "Java'da kalitim hangi anahtar kelime ile saglanir?",
                 20,
-                new String[]{"extends", "implements", "inherit", "using"},
+                new String[]{"Extends", "İmplements", "İnherit", "Using"},
                 "a"
         ));
 
         // 6
         quiz.addQuestion(new TrueFalseQuestion(
-                "java coklu kalitimi dogrudan destekler (true/false)",
+                "Java coklu kalitimi dogrudan destekler. (true/false)",
                 20,
                 false
         ));
 
         // 7
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da interface hangi kelime ile uygulanir?",
+                "Java'da interface hangi kelime ile uygulanir?",
                 20,
-                new String[]{"extends", "implements", "interface", "abstract"},
+                new String[]{"Extends", "Implements", "Interface", "Abstract"},
                 "b"
         ));
 
         // 8
         quiz.addQuestion(new TrueFalseQuestion(
-                "interface icinde methodlar varsayilan olarak public'tir (true/false)",
+                "İnterface icinde methodlar varsayilan olarak public'tir. (true/false)",
                 20,
                 true
         ));
 
         // 9
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da giris-cikis islemleri icin hangi paket kullanilir?",
+                "Java'da giris-cikis islemleri icin hangi paket kullanilir?",
                 20,
                 new String[]{"java.util", "java.lang", "java.io", "java.net"},
                 "c"
@@ -127,7 +127,7 @@ public class Main {
 
         // 11
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java dosyalarinin derlenmis hali hangi uzantiyi alir?",
+                "Java dosyalarinin derlenmis hali hangi uzantiyi alir?",
                 20,
                 new String[]{".java", ".class", ".exe", ".jar"},
                 "b"
@@ -142,7 +142,7 @@ public class Main {
 
         // 13
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da main metodunun imzasi hangisidir?",
+                "Java'da main metodunun imzasi hangisidir?",
                 20,
                 new String[]{
                         "public static void main(String[] args)",
@@ -155,14 +155,14 @@ public class Main {
 
         // 14
         quiz.addQuestion(new TrueFalseQuestion(
-                "java case-sensitive bir dildir (true/false)",
+                "Java case-sensitive bir dildir (true/false)",
                 20,
                 true
         ));
 
         // 15
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da String sinifi hangi pakettedir?",
+                "Java'da String sinifi hangi pakettedir?",
                 20,
                 new String[]{"java.util", "java.io", "java.lang", "java.text"},
                 "c"
@@ -177,7 +177,7 @@ public class Main {
 
         // 17
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da dongulerden hangisi vardir?",
+                "Java'da dongulerden hangisi vardir?",
                 20,
                 new String[]{"repeat-until", "foreach", "loop", "iterate"},
                 "b"
@@ -192,7 +192,7 @@ public class Main {
 
         // 19
         quiz.addQuestion(new MultipleChoiceQuestion(
-                "java'da exception yakalamak icin hangi blok kullanilir?",
+                "Java'da exception yakalamak icin hangi blok kullanilir?",
                 20,
                 new String[]{"catch", "throw", "throws", "finally"},
                 "a"
@@ -200,7 +200,7 @@ public class Main {
 
         // 20
         quiz.addQuestion(new TrueFalseQuestion(
-                "java derlenip calistirilan bir dildir (true/false)",
+                "Java derlenip calistirilan bir dildir (true/false)",
                 20,
                 true
         ));
@@ -211,7 +211,7 @@ public class Main {
         quiz.showDetailedResults();
 
         System.out.println(
-                student.getName() + " aldigin puan: " + student.getScore()
+                student.getName() + " Aldigin puan: " + student.getScore()
         );
 
         scanner.close();

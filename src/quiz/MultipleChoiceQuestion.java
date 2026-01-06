@@ -83,4 +83,19 @@ public class MultipleChoiceQuestion extends Question {
     public String getCorrectAnswer() {
         return correctAnswer;
     }
+
+    /**
+     * Verilen cevabin harfini kullanarak
+     * secenegin icerigini dondurur.
+     *
+     * @param answerLetter cevabi temsil eden harf (a, b, c, d)
+     * @return secenegin icerigi veya null
+     */
+    public String getAnswerContent(String answerLetter) {
+        int index = answerLetter.toLowerCase().charAt(0) - 'a'; // 'a'->0, 'b'->1...
+        if (index >= 0 && index < options.length) {
+            return options[index];
+        }
+        return null;
+    }
 }
