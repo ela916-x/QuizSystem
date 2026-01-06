@@ -1,7 +1,7 @@
 package quiz;
 
 /**
- * Student sinifi, quiz'e giren ogrencinin bilgilerini tutar.
+ * Student sinifi, quiz'e giren ogrencinin bilgilerini ve aldigi puani tutar.
  */
 public class Student {
 
@@ -12,12 +12,7 @@ public class Student {
     public Student(String name, String studentNumber) {
         this.name = name;
         this.studentNumber = studentNumber;
-    }
-
-    public void takeQuiz(Quiz quiz) {
-        quiz.startQuiz();
-        this.score = quiz.getScore();
-        quiz.showDetailedResults();
+        this.score = 0;
     }
 
     public String getName() {
@@ -30,5 +25,9 @@ public class Student {
 
     public int getScore() {
         return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
     }
 }

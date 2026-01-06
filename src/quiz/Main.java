@@ -3,68 +3,58 @@
 
 package quiz;
 
-
 import java.util.Scanner;
+
 public class Main {
 
-    public static void main(String[] args) {Scanner scanner = new Scanner(System.in);
+    public static void main(String[] args) {
 
- // ISIM ALMA - GIRIS DOGRULAMA
-    String name;
-    while (true) {
-        System.out.print("Ogrenci adini giriniz: ");
-        name = scanner.nextLine().trim();
+        Scanner scanner = new Scanner(System.in);
 
-        if (name.isEmpty()) {
-            System.out.println("Isim bos birakilamaz.");
-        } 
-        else if (name.length() > 20) {
-            System.out.println("Isim en fazla 20 karakter olabilir.");
-        } 
-        else if (!name.matches("[a-zA-ZçÇğĞıİöÖşŞüÜ ]+")) {
-            System.out.println("Isim sadece harflerden olusmalidir.");
-        } 
-        else {
-            break;
+        // ISIM ALMA - GIRIS DOGRULAMA
+        String name;
+        while (true) {
+            System.out.print("Ogrenci adini giriniz: ");
+            name = scanner.nextLine().trim();
+
+            if (name.isEmpty()) {
+                System.out.println("Isim bos birakilamaz.");
+            } else if (name.length() > 20) {
+                System.out.println("Isim en fazla 20 karakter olabilir.");
+            } else if (!name.matches("[a-zA-ZçÇğĞıİöÖşŞüÜ ]+")) {
+                System.out.println("Isim sadece harflerden olusmalidir.");
+            } else {
+                break;
+            }
         }
-    }
 
-    // OGRENCI NUMARASI ALMA - GIRIS DOGRULAMA
-    String studentNumber;
-    while (true) {
-        System.out.print("Ogrenci numarasini giriniz: ");
-        studentNumber = scanner.nextLine().trim();
+        // OGRENCI NUMARASI ALMA - GIRIS DOGRULAMA
+        String studentNumber;
+        while (true) {
+            System.out.print("Ogrenci numarasini giriniz: ");
+            studentNumber = scanner.nextLine().trim();
 
-        if (studentNumber.isEmpty()) {
-            System.out.println("Ogrenci numarasi bos birakilamaz.");
-        } 
-        else if (!studentNumber.matches("\\d+")) {
-            System.out.println("Ogrenci numarasi sadece rakamlardan olusmalidir.");
-        } 
-        else if (studentNumber.length() > 10) {
-            System.out.println("Ogrenci numarasi en fazla 10 haneli olabilir.");
-        } 
-        else {
-            break;
+            if (studentNumber.isEmpty()) {
+                System.out.println("Ogrenci numarasi bos birakilamaz.");
+            } else if (!studentNumber.matches("\\d+")) {
+                System.out.println("Ogrenci numarasi sadece rakamlardan olusmalidir.");
+            } else if (studentNumber.length() > 10) {
+                System.out.println("Ogrenci numarasi en fazla 10 haneli olabilir.");
+            } else {
+                break;
+            }
         }
-    }
 
-System.out.println("\nHosgeldin " + name +
-        " (No: " + studentNumber + ")\n");
+        System.out.println("\nHosgeldin " + name + " (No: " + studentNumber + ")\n");
 
-
+        Student student = new Student(name, studentNumber);
         Quiz quiz = new Quiz();
 
         // 1
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java hangi dil turundedir?",
                 20,
-                new String[]{
-                        "derlenen dil",
-                        "yorumlanan dil",
-                        "betik dili",
-                        "isaret dili"
-                },
+                new String[]{"derlenen dil", "yorumlanan dil", "betik dili", "isaret dili"},
                 "b"
         ));
 
@@ -79,12 +69,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java hangi firma tarafindan gelistirilmistir?",
                 20,
-                new String[]{
-                        "microsoft",
-                        "google",
-                        "sun microsystems",
-                        "apple"
-                },
+                new String[]{"microsoft", "google", "sun microsystems", "apple"},
                 "c"
         ));
 
@@ -99,12 +84,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java'da kalitim hangi anahtar kelime ile saglanir?",
                 20,
-                new String[]{
-                        "extends",
-                        "implements",
-                        "inherit",
-                        "using"
-                },
+                new String[]{"extends", "implements", "inherit", "using"},
                 "a"
         ));
 
@@ -119,12 +99,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java'da interface hangi kelime ile uygulanir?",
                 20,
-                new String[]{
-                        "extends",
-                        "implements",
-                        "interface",
-                        "abstract"
-                },
+                new String[]{"extends", "implements", "interface", "abstract"},
                 "b"
         ));
 
@@ -139,12 +114,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java'da giris-cikis islemleri icin hangi paket kullanilir?",
                 20,
-                new String[]{
-                        "java.util",
-                        "java.lang",
-                        "java.io",
-                        "java.net"
-                },
+                new String[]{"java.util", "java.lang", "java.io", "java.net"},
                 "c"
         ));
 
@@ -159,12 +129,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java dosyalarinin derlenmis hali hangi uzantiyi alir?",
                 20,
-                new String[]{
-                        ".java",
-                        ".class",
-                        ".exe",
-                        ".jar"
-                },
+                new String[]{".java", ".class", ".exe", ".jar"},
                 "b"
         ));
 
@@ -199,12 +164,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java'da String sinifi hangi pakettedir?",
                 20,
-                new String[]{
-                        "java.util",
-                        "java.io",
-                        "java.lang",
-                        "java.text"
-                },
+                new String[]{"java.util", "java.io", "java.lang", "java.text"},
                 "c"
         ));
 
@@ -219,12 +179,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java'da dongulerden hangisi vardir?",
                 20,
-                new String[]{
-                        "repeat-until",
-                        "foreach",
-                        "loop",
-                        "iterate"
-                },
+                new String[]{"repeat-until", "foreach", "loop", "iterate"},
                 "b"
         ));
 
@@ -239,12 +194,7 @@ System.out.println("\nHosgeldin " + name +
         quiz.addQuestion(new MultipleChoiceQuestion(
                 "java'da exception yakalamak icin hangi blok kullanilir?",
                 20,
-                new String[]{
-                        "catch",
-                        "throw",
-                        "throws",
-                        "finally"
-                },
+                new String[]{"catch", "throw", "throws", "finally"},
                 "a"
         ));
 
@@ -255,32 +205,15 @@ System.out.println("\nHosgeldin " + name +
                 true
         ));
 
-        // QUIZ BASLAT
-        /*📌 Bu satır en kritik satırdır
-
-Algoritmik olarak içeride şunlar olur (Student sınıfında):
-
-Quiz’teki sorular sırayla alınır
-
-Her soru ekrana yazdırılır
-
-Kullanıcıdan cevap alınır
-
-checkAnswer() çağrılır (polimorfizm)
-
-Doğruysa puan eklenir
-
-Yanlışsa eklenmez
-
-➡️ Main sınıfı nasıl çözüldüğünü bilmez, sadece başlatır
-👉 OOP mantığı burada devreye girer*/
-        
-        Student student = new Student(name, studentNumber);
-
-        student.takeQuiz(quiz);
+        // QUIZ CALISTIRMA
+        quiz.startQuiz();
+        student.setScore(quiz.getScore());
+        quiz.showDetailedResults();
 
         System.out.println(
                 student.getName() + " aldigin puan: " + student.getScore()
         );
+
+        scanner.close();
     }
 }
