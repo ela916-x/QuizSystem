@@ -9,11 +9,45 @@ public class Main {
 
     public static void main(String[] args) {Scanner scanner = new Scanner(System.in);
 
-System.out.print("Ogrenci adini giriniz: ");
-String name = scanner.nextLine();
+ // ISIM ALMA - GIRIS DOGRULAMA
+    String name;
+    while (true) {
+        System.out.print("Ogrenci adini giriniz: ");
+        name = scanner.nextLine().trim();
 
-System.out.print("Ogrenci numarasini giriniz: ");
-String studentNumber = scanner.nextLine();
+        if (name.isEmpty()) {
+            System.out.println("Isim bos birakilamaz.");
+        } 
+        else if (name.length() > 20) {
+            System.out.println("Isim en fazla 20 karakter olabilir.");
+        } 
+        else if (!name.matches("[a-zA-ZçÇğĞıİöÖşŞüÜ ]+")) {
+            System.out.println("Isim sadece harflerden olusmalidir.");
+        } 
+        else {
+            break;
+        }
+    }
+
+    // OGRENCI NUMARASI ALMA - GIRIS DOGRULAMA
+    String studentNumber;
+    while (true) {
+        System.out.print("Ogrenci numarasini giriniz: ");
+        studentNumber = scanner.nextLine().trim();
+
+        if (studentNumber.isEmpty()) {
+            System.out.println("Ogrenci numarasi bos birakilamaz.");
+        } 
+        else if (!studentNumber.matches("\\d+")) {
+            System.out.println("Ogrenci numarasi sadece rakamlardan olusmalidir.");
+        } 
+        else if (studentNumber.length() > 10) {
+            System.out.println("Ogrenci numarasi en fazla 10 haneli olabilir.");
+        } 
+        else {
+            break;
+        }
+    }
 
 System.out.println("\nHosgeldin " + name +
         " (No: " + studentNumber + ")\n");
