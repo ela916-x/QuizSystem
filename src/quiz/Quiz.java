@@ -20,7 +20,11 @@ import java.util.Scanner;
  */
 public class Quiz implements Gradable {
 
-    private static final int MAX_QUESTIONS = 5;
+	/**
+	 * Quiz sirasinda sorulabilecek maksimum soru sayisi
+	 */
+	private static final int MAX_QUESTIONS = 5;
+
 
     /**
      * AnswerRecord sinifi, her bir soru icin
