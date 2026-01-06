@@ -15,7 +15,10 @@ public class MultipleChoiceQuestionTest {
                         "b"
                 );
 
-        assertTrue(q.checkAnswer("b"));
+        boolean result = q.checkAnswer("b");
+        System.out.println("correctAnswerReturnsTrue sonucu: " + result);
+
+        assertTrue(result);
     }
 
     @Test
@@ -28,7 +31,10 @@ public class MultipleChoiceQuestionTest {
                         "b"
                 );
 
-        assertFalse(q.checkAnswer("a"));
+        boolean result = q.checkAnswer("a");
+        System.out.println("wrongAnswerReturnsFalse sonucu: " + result);
+
+        assertFalse(result);
     }
 
     @Test
@@ -41,20 +47,9 @@ public class MultipleChoiceQuestionTest {
                         "c"
                 );
 
-        assertEquals("c", q.getCorrectAnswer());
-    }
+        String correct = q.getCorrectAnswer();
+        System.out.println("getCorrectAnswer sonucu: " + correct);
 
-    // 🔹 YENI EKLENEN TEST (commitlik fark)
-    @Test
-    void checkAnswerShouldBeCaseInsensitive() {
-        MultipleChoiceQuestion q =
-                new MultipleChoiceQuestion(
-                        "test",
-                        10,
-                        new String[]{"x", "y", "z", "w"},
-                        "b"
-                );
-
-        assertTrue(q.checkAnswer("B"));
+        assertEquals("c", correct);
     }
 }

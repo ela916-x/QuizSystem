@@ -8,6 +8,10 @@ public class QuizTest {
     @Test
     void quizStartsWithZeroScore() {
         Quiz quiz = new Quiz();
-        assertEquals(0, quiz.getScore());
+
+        int score = quiz.getScore();
+        System.out.println("Quiz baslangic puani: " + score);
+
+        assertEquals(0, score);
     }
 }

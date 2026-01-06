@@ -7,6 +7,8 @@ public class SimpleTest {
 
     @Test
     void junitWorks() {
+        System.out.println("JUnit calisiyor mu? -> Evet");
+
         assertTrue(true);
     }
 }
