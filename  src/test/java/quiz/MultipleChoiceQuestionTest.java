@@ -43,4 +43,18 @@ public class MultipleChoiceQuestionTest {
 
         assertEquals("c", q.getCorrectAnswer());
     }
+
+    // 🔹 YENI EKLENEN TEST (commitlik fark)
+    @Test
+    void checkAnswerShouldBeCaseInsensitive() {
+        MultipleChoiceQuestion q =
+                new MultipleChoiceQuestion(
+                        "test",
+                        10,
+                        new String[]{"x", "y", "z", "w"},
+                        "b"
+                );
+
+        assertTrue(q.checkAnswer("B"));
+    }
 }
